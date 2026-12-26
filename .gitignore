@@ -1,0 +1,25 @@
+# Generated runtime files, secrets and private data must stay out of this portfolio.
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.db
+*.sqlite*
+*.log
+*.pem
+*.key
+*.p12
+*.zip
+*.dmg
+*.pkg
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.pdf
+node_modules/
+build/
+DerivedData/
