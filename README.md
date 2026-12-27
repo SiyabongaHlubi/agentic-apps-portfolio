@@ -19,3 +19,7 @@ Use Python 3.10+ and Node.js (the JavaScript checks need no npm packages). Run `
 All sample records are fictional. No production databases, financial records, client materials, recordings, service credentials, account identifiers or historical Git data are included. The media workflows demonstrate decision and review logic rather than operating a live account or accessing private footage. See each project's README for exact capability and test instructions.
 
 This repository is a portfolio snapshot, not a drop-in replacement for the author's private applications. The sanitized demo code is available under the [MIT licence](LICENSE). The private production applications and their data are not part of this licence or repository.
+
+## Independent portable reproduction
+
+On 27 December 2026, a fresh isolated Linux cloud checkout of public commit `6d30fb67c1fc2c43c695920449fd0492686b9b2e` ran the documented `./run-tests.sh` using Python 3.12.16 and Node.js 24.24.0. All 16 Python tests and both Node test suites passed without installing additional Python or npm packages; the checkout remained clean. The invoice checks exercised fictional fixtures, not real data. Native macOS Swift, GUI and PDF build steps were not verified on that Linux host. This verifies the public portable demonstrations, not the private production applications.
