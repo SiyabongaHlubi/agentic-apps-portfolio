@@ -35,4 +35,16 @@ swiftc -typecheck DemoStorage.swift main.swift Bill.swift Recovery.swift Account
 
 To rebuild, first preserve or manually remove the generated .build directory. The build refuses even a symlink at that path.
 
-Node tests exercise the actual JavaScript logic for payment deltas, dates, lifecycle, CSV and audit records, plus static demo identity, data and offline safeguards. The interpreted Swift fixture verifies real filesystem guard behavior in an isolated temporary directory, including linked paths and unchanged outside bytes. Swift type-checking checks source semantics without building the GUI; it is not a compiled end-to-end GUI or PDF test. Build and interactive PDF/restore checks remain to be run on a suitable Mac before relying on the demo. This sample is not hardened for production use; do not import real tenant records.
+Node tests exercise the actual JavaScript logic for payment deltas, dates, lifecycle, CSV and audit records, plus static demo identity, data and offline safeguards. The interpreted Swift fixture verifies real filesystem guard behavior in an isolated temporary directory, including linked paths and unchanged outside bytes. Swift type-checking checks source semantics without building the GUI; it is not a compiled end-to-end GUI or PDF test. Native source compilation, linking and strict ad-hoc signature verification passed on an Apple Silicon Mac running macOS 27.3.1 and Swift 6.4.4 (see repository README). Interactive GUI, PDF exports, restore checks and older macOS compatibility remain unverified. This sample is not hardened for production use; do not import real tenant records.
+
+## Optional manual source-only preflight
+
+From the repository root (Python 3.10+, no additional packages):
+
+```sh
+python3 -B check_public_export.py . --commit "$(git rev-parse HEAD)"
+python3 -B -m unittest -v test_public_export
+./run-tests.sh
+```
+
+The preflight validates the exact committed file inventory and regular UTF-8 source blobs (or, without `--commit`, the clean staged index and working-file bytes). It is not a secret/content/history audit; review changes separately before release. It runs locally and does not configure GitHub Actions or access any live application data.
